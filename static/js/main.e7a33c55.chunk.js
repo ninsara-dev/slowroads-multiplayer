@@ -282,20 +282,8 @@
           Caps: "CapsLock",
           Num1: "Digit1",
         };
-        const g = () => {
-          let e = !1;
-          return (
-            (/(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|ipad|iris|kindle|Android|Silk|lge |maemo|midp|mmp|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows (ce|phone)|xda|xiino/i.test(
-              navigator.userAgent
-            ) ||
-              /1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i.test(
-                navigator.userAgent.substr(0, 4)
-              )) &&
-              (e = !0),
-            e
-          );
-        };
-        var A = g() && null === window.localStorage.getItem("force-allow-mobile");
+        const g = () => !1;
+        var A = !1;
         class m {
           constructor(e) {
             if (((this.listeners = { any: [] }), (this.value = {}), e))
@@ -339,7 +327,12 @@
             AutoPause: "AutoPause",
             DoubleTap: "DoubleTap",
           },
-          v = { AudioLevel: 0.5, Units: 0, AutoPause: 0, DoubleTap: 0 };
+          v = {
+            AudioLevel: 0.5,
+            Units: 0,
+            AutoPause: 0,
+            DoubleTap: 0,
+          };
         var w = new (class extends m {
           constructor(...e) {
             super(...e), (this.value = v), this.loadConfig();
@@ -3401,6 +3394,9 @@
           (vi.userData.fadeRockMap = { value: F(ui, 4) }),
           (vi.userData.fadeFiner = { value: F(gi, 4) }),
           (vi.userData.colouration = { value: [0.18, 0.08, 0.1, 0] }),
+          (vi.userData.nextGrassMap = { value: null }),
+          (vi.userData.terrainMix = { value: 0 }),
+          (vi.userData.nextTerrainTint = { value: [1, 1, 1, 1] }),
           (vi.onBeforeCompile = (e) => (
             (e.uniforms.grassMap = vi.userData.grassMap),
             (e.uniforms.sandMap = vi.userData.sandMap),
@@ -3413,6 +3409,9 @@
             (e.uniforms.fadeRockMap = vi.userData.fadeRockMap),
             (e.uniforms.fadeFiner = vi.userData.fadeFiner),
             (e.uniforms.colouration = vi.userData.colouration),
+            (e.uniforms.nextGrassMap = vi.userData.nextGrassMap),
+            (e.uniforms.terrainMix = vi.userData.terrainMix),
+            (e.uniforms.nextTerrainTint = vi.userData.nextTerrainTint),
             (e.vertexShader = e.vertexShader.replace(
               "#include <displacementmap_pars_vertex>",
               "\n\nattribute float heightOffset;\nattribute float roadProximity;\nattribute float treeMask;\nattribute float curvature;\nattribute float grass;\n\nvarying float height;\nvarying float steepness;\nvarying float roadProx;\nvarying float vTreeMask;\nvarying vec2 vWv;\nvarying vec2 vWWv;\nvarying float vCurvature;\nvarying float vGrass;\nvarying float vLightGrass;\nvarying float vDarkGrass;\nvarying float vHeather;\n\nfloat wuvSize = 800.0;\n\nuniform sampler2D displacementMap;\nuniform sampler2D fadeRockMap;\n\nfloat map(float value, float min1, float max1, float min2, float max2) {\n  return min2 + (value - min1) * (max2 - min2) / (max1 - min1);\n}\n\nvec3 upvec = vec3(0.0,1.0,0.0);\n\n"
@@ -3423,11 +3422,11 @@
             )),
             (e.fragmentShader = e.fragmentShader.replace(
               "#include <map_pars_fragment>",
-              "\n\n  varying float height;\n  varying float steepness;\n  varying float roadProx;\n  varying float vTreeMask;\n  varying float vCurvature;\n  varying float vGrass;\n  varying vec2 vWv;\n  varying vec2 vWWv;\n  varying float vLightGrass;\n  varying float vDarkGrass;\n  varying float vHeather;\n\n  uniform sampler2D grassMap;\n  uniform sampler2D sandMap;\n  uniform sampler2D rockMap;\n  uniform sampler2D rockMapBump;\n  uniform sampler2D gravelMap;\n  uniform sampler2D forestMap;\n  uniform sampler2D heatherMap;\n  uniform sampler2D fadeRockMap;\n  uniform sampler2D fadeFiner;\n\n  uniform vec4 colouration;\n\n  vec4 rockTex;\n\n  vec4 terrainBlend(vec4 tx1, float w1, vec4 tx2, float w2, float depth) {\n    // Perform the blending\n    float ma = max(tx1.a + w1, tx2.a + w2) - depth;\n    float b1 = max(tx1.a + w1 - ma, 0.0);\n    float b2 = max(tx2.a + w2 - ma, 0.0);\n\n    return ((tx1 * b1) + (tx2 * b2)) / (b1 + b2);\n  }\n\n  vec4 roadCol = vec4(0.45, 0.45, 0.474, 1.0);\n\n\n"
+              "\n\n  varying float height;\n  varying float steepness;\n  varying float roadProx;\n  varying float vTreeMask;\n  varying float vCurvature;\n  varying float vGrass;\n  varying vec2 vWv;\n  varying vec2 vWWv;\n  varying float vLightGrass;\n  varying float vDarkGrass;\n  varying float vHeather;\n\n  uniform sampler2D grassMap;\n  uniform sampler2D sandMap;\n  uniform sampler2D rockMap;\n  uniform sampler2D rockMapBump;\n  uniform sampler2D gravelMap;\n  uniform sampler2D forestMap;\n  uniform sampler2D heatherMap;\n  uniform sampler2D fadeRockMap;\n  uniform sampler2D fadeFiner;\n  uniform sampler2D nextGrassMap;\n  uniform float terrainMix;\n  uniform vec4 nextTerrainTint;\n\n  uniform vec4 colouration;\n\n  vec4 rockTex;\n\n  vec4 terrainBlend(vec4 tx1, float w1, vec4 tx2, float w2, float depth) {\n    // Perform the blending\n    float ma = max(tx1.a + w1, tx2.a + w2) - depth;\n    float b1 = max(tx1.a + w1 - ma, 0.0);\n    float b2 = max(tx2.a + w2 - ma, 0.0);\n\n    return ((tx1 * b1) + (tx2 * b2)) / (b1 + b2);\n  }\n\n  vec4 roadCol = vec4(0.45, 0.45, 0.474, 1.0);\n\n\n"
             )),
             (e.fragmentShader = e.fragmentShader.replace(
               "#include <map_fragment>",
-              "\n\n  float fade = texture2D(fadeRockMap, vUv).r;\n  float fade1 = texture2D(fadeRockMap, vWv).r;\n  float fade2 = (texture2D(fadeRockMap, vWWv).r / 2.0) + 0.5;\n\n  float heightVal = min(1.0, (height/ 150.0));\n\n  vec4 darkGrass = texture2D(heatherMap, vUv);\n  darkGrass.a = darkGrass.g;\n\n  //// GRASS 1\n\n  vec4 texelColor = texture2D( grassMap, vUv );\n\n  //// LIGHT GRASS\n\n  texelColor += colouration * vLightGrass;\n\n  //// HEATHER\n\n  texelColor = mix(texelColor, darkGrass, vHeather * smoothstep(0.3, 0.7, fade1));\n\n  //// TREE MASK\n\n  texelColor = mix(texelColor, texture2D(forestMap, vUv), vTreeMask);\n  // texelColor.a = 1.0;\n  // vec4 forestCol = texture2D(forestMap, vUv);\n  // forestCol.a = 1.0 + fade * 0.1;//forestCol.r;// - fade * 0.5;\n  // texelColor = terrainBlend(\n  //   texelColor,\n  //   1.0-vTreeMask,\n  //   forestCol,\n  //   vTreeMask + fade * 0.25,\n  //   0.25\n  // );\n  // texelColor.a = 1.0;\n\n  //// DARK GRASS\n\n  texelColor *= vDarkGrass;\n\n  //// SAND BLEND\n\n  if(height < 4.0) {\n    float dark = 1.0 - vTreeMask * 0.3;\n    if(height < 0.0) {\n      texelColor = texture2D(sandMap, vUv) * 0.8333;\n    } else {\n      if(height < 2.0) {\n        dark = min(dark, 1.0 - (2.0 - height) / 12.0);\n      }\n      texelColor = mix(texture2D(sandMap, vUv) * dark, texelColor, height / 4.0);\n    }\n  }\n\n  //// ROADSIDE GRAVEL\n\n  if(roadProx < -0.2) {\n    texelColor = roadCol; // TODO pass in different colour as tex?\n  } else if(roadProx != 0.0 && roadProx < 0.7) {\n\n    float rp = roadProx / 0.7;\n\n    texelColor = mix(\n      texture2D(gravelMap, vUv),\n      texelColor,\n      smoothstep(\n        rp + 0.15,\n        rp - 0.15,\n        fade\n      )\n    );\n    // // Texture blend mode, not worth it\n    // vec4 gravelTex = texture2D(gravelMap, vUv);\n    // // float rp = roadProx / 1.25;\n    // gravelTex.a = gravelTex.r * gravelTex.r;\n    // texelColor.a = fade;\n    //\n    // texelColor = terrainBlend(\n      //   texelColor,\n      //   rp,\n      //   gravelTex,\n      //   1.0-rp,\n      //   0.1\n      // );\n\n\n\n\n  }\n\n  //// STEEPNESS CLIFF\n\n\n  if(roadProx == 0.0) {\n    rockTex = texture2D(rockMap, vWv) * (1.0 - vTreeMask * 0.5);\n    rockTex.a = 1.0 - texture2D(rockMapBump, vWv).r;\n  } else {\n    rockTex = texture2D(rockMap, vUv) * (1.0 - vTreeMask * 0.5);\n    rockTex.a = texture2D(rockMapBump, vUv).r;\n  }\n\n  texelColor.a = 0.2 + fade1 * 0.2;\n  texelColor = terrainBlend(texelColor,0.7, rockTex, steepness, 0.06);\n  texelColor.a = 1.0;\n\n  //// FINAL COMPOSITION\n\n  diffuseColor *= texelColor;\n\n"
+              "\n\n  float fade = texture2D(fadeRockMap, vUv).r;\n  float fade1 = texture2D(fadeRockMap, vWv).r;\n  float fade2 = (texture2D(fadeRockMap, vWWv).r / 2.0) + 0.5;\n\n  float heightVal = min(1.0, (height/ 150.0));\n\n  vec4 darkGrass = texture2D(heatherMap, vUv);\n  darkGrass.a = darkGrass.g;\n\n  //// GRASS 1\n\n  vec4 texelColor = texture2D( grassMap, vUv );\n\n  //// LIGHT GRASS\n\n  texelColor += colouration * vLightGrass;\n\n  //// HEATHER\n\n  texelColor = mix(texelColor, darkGrass, vHeather * smoothstep(0.3, 0.7, fade1));\n\n  //// TREE MASK\n\n  texelColor = mix(texelColor, texture2D(forestMap, vUv), vTreeMask);\n  // texelColor.a = 1.0;\n  // vec4 forestCol = texture2D(forestMap, vUv);\n  // forestCol.a = 1.0 + fade * 0.1;//forestCol.r;// - fade * 0.5;\n  // texelColor = terrainBlend(\n  //   texelColor,\n  //   1.0-vTreeMask,\n  //   forestCol,\n  //   vTreeMask + fade * 0.25,\n  //   0.25\n  // );\n  // texelColor.a = 1.0;\n\n  //// DARK GRASS\n\n  texelColor *= vDarkGrass;\n\n  //// SAND BLEND\n\n  if(height < 4.0) {\n    float dark = 1.0 - vTreeMask * 0.3;\n    if(height < 0.0) {\n      texelColor = texture2D(sandMap, vUv) * 0.8333;\n    } else {\n      if(height < 2.0) {\n        dark = min(dark, 1.0 - (2.0 - height) / 12.0);\n      }\n      texelColor = mix(texture2D(sandMap, vUv) * dark, texelColor, height / 4.0);\n    }\n  }\n\n  //// ROADSIDE GRAVEL\n\n  if(roadProx < -0.2) {\n    texelColor = roadCol; // TODO pass in different colour as tex?\n  } else if(roadProx != 0.0 && roadProx < 0.7) {\n\n    float rp = roadProx / 0.7;\n\n    texelColor = mix(\n      texture2D(gravelMap, vUv),\n      texelColor,\n      smoothstep(\n        rp + 0.15,\n        rp - 0.15,\n        fade\n      )\n    );\n    // // Texture blend mode, not worth it\n    // vec4 gravelTex = texture2D(gravelMap, vUv);\n    // // float rp = roadProx / 1.25;\n    // gravelTex.a = gravelTex.r * gravelTex.r;\n    // texelColor.a = fade;\n    //\n    // texelColor = terrainBlend(\n      //   texelColor,\n      //   rp,\n      //   gravelTex,\n      //   1.0-rp,\n      //   0.1\n      // );\n\n\n\n\n  }\n\n  //// STEEPNESS CLIFF\n\n\n  if(roadProx == 0.0) {\n    rockTex = texture2D(rockMap, vWv) * (1.0 - vTreeMask * 0.5);\n    rockTex.a = 1.0 - texture2D(rockMapBump, vWv).r;\n  } else {\n    rockTex = texture2D(rockMap, vUv) * (1.0 - vTreeMask * 0.5);\n    rockTex.a = texture2D(rockMapBump, vUv).r;\n  }\n\n  texelColor.a = 0.2 + fade1 * 0.2;\n  texelColor = terrainBlend(texelColor,0.7, rockTex, steepness, 0.06);\n  texelColor.a = 1.0;\n\n  if (terrainMix > 0.001) {\n    vec4 nTex = texture2D(nextGrassMap, vUv) * 0.78 + nextTerrainTint * 0.22;\n    float mMask = smoothstep(clamp(terrainMix * 1.35 - 0.35, 0.0, 1.0), clamp(terrainMix * 1.35, 0.0, 1.0), fade1);\n    float blendW = mix(terrainMix, mMask, 0.55);\n    texelColor = mix(texelColor, mix(nTex, texelColor * nextTerrainTint, 0.25), blendW);\n  }\n\n  //// FINAL COMPOSITION\n\n  diffuseColor *= texelColor;\n\n"
             )),
             e
           ));
@@ -9550,6 +9549,7 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                   Pe.userData.camPos.value.copy(Be.position)),
               (Li.userData.time.value = 2 * f.appTime),
               (Li.uniformsNeedUpdate = !0),
+              this.mixedTransition && this.updateMixedTransition(e),
               this.cycleWeathers
                 ? this.updateWeather(e)
                 : this.dynamicFog &&
@@ -9733,6 +9733,104 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                 this.weatherBlend.waterSkyReflection.getHex()
               )),
               (Li.uniformsNeedUpdate = !0);
+          }
+          updateMixedTransition(e) {
+            const tr = this.mixedTransition;
+            if (!tr) return;
+            tr.elapsed += e;
+            const rawT = Math.min(1, tr.elapsed / tr.duration);
+            const t = -1 * (3 - 2 * rawT) * rawT * rawT + 1;
+            const p = 1 - t;
+            this.wA = tr.wA;
+            this.wB = tr.wB;
+            this.colorsA.col.setHex(this.wA.col);
+            this.colorsA.hemTop.setHex(this.wA.hemTop || this.wA.col);
+            this.colorsA.hemGround.setHex(this.wA.hemGround || this.wA.col);
+            this.colorsA.water.setHex(this.wA.water || Gi.weathers.default.water);
+            this.colorsA.waterSkyReflection.setHex(this.wA.waterSkyReflection || Gi.weathers.default.waterSkyReflection);
+            this.colorsA.underwater.setHex(this.wA.underwater || Gi.weathers.default.underwater);
+            this.colorsA.skyCol.setHex(this.wA.skyCol || Gi.weathers.default.skyCol);
+            this.colorsA.skyColFar.setHex(this.wA.skyColFar || Gi.weathers.default.skyColFar);
+            this.colorsB.col.setHex(this.wB.col);
+            this.colorsB.hemTop.setHex(this.wB.hemTop || this.wB.col);
+            this.colorsB.hemGround.setHex(this.wB.hemGround || this.wB.col);
+            this.colorsB.water.setHex(this.wB.water || Gi.weathers.default.water);
+            this.colorsB.waterSkyReflection.setHex(this.wB.waterSkyReflection || Gi.weathers.default.waterSkyReflection);
+            this.colorsB.underwater.setHex(this.wB.underwater || Gi.weathers.default.underwater);
+            this.colorsB.skyCol.setHex(this.wB.skyCol || Gi.weathers.default.skyCol);
+            this.colorsB.skyColFar.setHex(this.wB.skyColFar || Gi.weathers.default.skyColFar);
+
+            const i = 1 - p;
+            this.weatherBlend.amb = this.wA.amb * i + this.wB.amb * p;
+            this.weatherBlend.dir = this.wA.dir * i + this.wB.dir * p;
+            this.weatherBlend.hem = this.wA.hem * i + this.wB.hem * p;
+            this.weatherBlend.fogNear = this.wA.fogNear * i + this.wB.fogNear * p;
+            this.weatherBlend.fogFar = this.wA.fogFar * i + this.wB.fogFar * p;
+            this.weatherBlend.col.copy(this.colorsA.col).lerp(this.colorsB.col, p);
+            this.weatherBlend.hemTop.copy(this.colorsA.hemTop).lerp(this.colorsB.hemTop, p);
+            this.weatherBlend.hemGround.copy(this.colorsA.hemGround).lerp(this.colorsB.hemGround, p);
+            this.weatherBlend.water.copy(this.colorsA.water).lerp(this.colorsB.water, p);
+            this.weatherBlend.waterSkyReflection.copy(this.colorsA.waterSkyReflection).lerp(this.colorsB.waterSkyReflection, p);
+            this.weatherBlend.underwater.copy(this.colorsA.underwater).lerp(this.colorsB.underwater, p);
+            this.weatherBlend.skyCol.copy(this.colorsA.skyCol).lerp(this.colorsB.skyCol, p);
+            this.weatherBlend.skyColFar.copy(this.colorsA.skyColFar).lerp(this.colorsB.skyColFar, p);
+
+            ne.intensity = this.weatherBlend.amb;
+            ne.color.copy(this.weatherBlend.col);
+            mn.emissive.copy(ne.color);
+            he.intensity = this.weatherBlend.hem;
+            he.color.copy(this.weatherBlend.hemTop);
+            he.groundColor.copy(this.weatherBlend.hemGround);
+            re.intensity = this.weatherBlend.dir;
+            re.color.copy(this.weatherBlend.col);
+            oe.copy(this.weatherBlend.col);
+            K(this.weatherBlend.col.getHex(), pe * this.weatherBlend.fogNear, pe * this.weatherBlend.fogFar);
+            Pe.userData.nearCol.value.copy(this.weatherBlend.skyCol);
+            Pe.userData.farCol.value.copy(this.weatherBlend.skyColFar);
+            Pe.uniformsNeedUpdate = !0;
+            Li.color.copy(this.weatherBlend.water);
+            Li.userData.sunCol.value = this.hexToArray(this.weatherBlend.col.getHex());
+            Li.userData.skyCol.value = this.hexToArray(this.weatherBlend.waterSkyReflection.getHex());
+            Li.uniformsNeedUpdate = !0;
+
+            vi.userData.terrainMix.value = p;
+            vi.uniformsNeedUpdate = !0;
+
+            if (p >= 1) {
+              this.mixedTransition = null;
+              vi.userData.terrainMix.value = 0;
+              vi.uniformsNeedUpdate = !0;
+              dr.set("skin", tr.skin, !0);
+              dr.set("weatherIndex", tr.weatherIndex, !0);
+              this.setSkin(tr.skin);
+              this.setWeatherIndex(tr.weatherIndex);
+            }
+          }
+          startMixedTransition(targetSkin, targetWeatherKey, targetWeatherIndex) {
+            const nextSkinObj = Gi.skins[targetSkin] || Gi.skins.default;
+            this.cachedTextures[targetSkin] || (this.cachedTextures[targetSkin] = {});
+            const nextCache = this.cachedTextures[targetSkin];
+            const grassSrc = nextSkinObj.grass || Gi.skins.default.grass;
+            nextCache.grass || (nextCache.grass = F(grassSrc, 2));
+            vi.userData.nextGrassMap.value = nextCache.grass;
+            const tints = {
+              spring: [0.92, 1.08, 0.9, 1],
+              default: [0.95, 1.0, 0.92, 1],
+              autumn: [1.15, 0.85, 0.65, 1],
+              winter: [1.22, 1.25, 1.32, 1],
+            };
+            vi.userData.nextTerrainTint.value = tints[targetSkin] || [1, 1, 1, 1];
+            vi.userData.terrainMix.value = 0.01;
+            vi.uniformsNeedUpdate = !0;
+
+            this.mixedTransition = {
+              elapsed: 0,
+              duration: 7.5,
+              skin: targetSkin,
+              weatherIndex: targetWeatherIndex,
+              wA: this.weather || Gi.weathers.clear,
+              wB: Gi.weathers[targetWeatherKey] || Gi.weathers.clear,
+            };
           }
           updateHeadlightIntensity() {
             z.setHeadlightIntensity(
@@ -17080,6 +17178,7 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
               let t = Object.keys(e.skins)[0];
               for (let i in e.skins[t]) n[i].color.setHex(e.skins[t][i]);
             }
+            window.SRGarage && window.SRGarage.applyToLocalVehicle();
             a.load(i.default, (e) => {
               e.traverse((e) => {
                 if (e.isMesh) {
@@ -17463,7 +17562,8 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                   Math.cos(t.groundAngle * Math.abs(t.latDirDot)) *
                   -So.value *
                   t.friction *
-                  zl.frictionMultiplier),
+                  zl.frictionMultiplier *
+                  1.18),
                 this.useMouse || this.autodrive
                   ? z.bike || this.autodrive
                     ? (zl.maxLat =
@@ -17475,22 +17575,29 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                   : ((zl.maxLat = (t.speed / e) * -t.latDirDot),
                     t.hasDrive && this.hasBoost
                       ? (jr.mode == yr &&
-                          (zl.maxLat *=
+                          (zl.maxLat *= Math.max(
+                            0.78,
                             z.metrics.slipBase -
-                            1.25 *
-                              z.metrics.slipMod *
-                              (z.speedLerp * z.speedLerp)),
+                              0.55 *
+                                z.metrics.slipMod *
+                                (z.speedLerp * z.speedLerp)
+                          )),
                         jr.mode == Ir
                           ? (zl.maxLat *= z.metrics.slipBase)
                           : jr.mode == Dr &&
-                            (zl.maxLat *=
+                            (zl.maxLat *= Math.max(
+                              0.8,
                               z.metrics.slipBase -
-                              z.metrics.slipMod *
-                                (0.5 + z.speedLerp * z.speedLerp)))
+                                0.55 *
+                                  z.metrics.slipMod *
+                                  (0.5 + z.speedLerp * z.speedLerp)
+                            )))
                       : t.speed > 1 &&
-                        (zl.maxLat *=
+                        (zl.maxLat *= Math.max(
+                          0.82,
                           z.metrics.slipBase -
-                          z.metrics.slipMod * (z.speedLerp * z.speedLerp)),
+                            0.45 * z.metrics.slipMod * (z.speedLerp * z.speedLerp)
+                        )),
                     (zl.maxLat -= So.value * this.sinTiltZ)),
                 (t.slip = 0),
                 zl.maxLat < 0
@@ -18304,20 +18411,20 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
           getSoggySteerState(e) {
             if (
               ((zl.maxSteer = z.metrics.maxSteer),
-              (this.soggySteerFactor = 1 - 0.75 * z.speedLerp),
+              (this.soggySteerFactor = 1 - 0.64 * z.speedLerp),
               z.bike
-                ? ((this.soggyTurnInterval = z.metrics.steerInterval),
+                ? ((this.soggyTurnInterval = z.metrics.steerInterval * 0.8),
                   (this.soggySteerTimeFactor = 1 + z.speedLerp * z.speedLerp))
-                : ((this.soggyTurnInterval = z.metrics.steerInterval),
-                  (this.soggySteerTimeFactor = 1 + 0.5 * z.speedLerp),
+                : ((this.soggyTurnInterval = z.metrics.steerInterval * 0.78),
+                  (this.soggySteerTimeFactor = 1 + 0.4 * z.speedLerp),
                   z.slip > 0 &&
                     !this.inputs.stiffSteer &&
                     ((this.soggySlip = 1 - z.slip),
                     (this.soggySlip *= this.soggySlip),
-                    (this.soggySlipB = Math.max(0.5, this.soggySlip)),
+                    (this.soggySlipB = Math.max(0.65, this.soggySlip)),
                     (this.soggySteerTimeFactor *= this.soggySlipB),
                     (this.soggySteerFactor =
-                      1 - 0.75 * z.speedLerp * this.soggySlipB))),
+                      1 - 0.6 * z.speedLerp * this.soggySlipB))),
               this.useMouse &&
                 (this.soggySteerTimeFactor = 0.05 / this.soggyTurnInterval),
               (zl.maxSteer *= this.soggySteerFactor),
@@ -18570,6 +18677,8 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                 this.pauseDom.addEventListener("mousedown", () => {
                   f.resume();
                 }),
+                window.SRMultiplayer &&
+                  window.SRMultiplayer.setSceneController(this),
                 this.initScene(e),
                 f.addStateListener(this.onTickerStateBound),
                 p.init(t),
@@ -18583,10 +18692,16 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                 }),
                 p.addListener(u.CameraToggle, () => this.toggleCamera()),
                 p.addListener(u.E, () => {
-                  this.isCineCam || ((p.key[u.E] = !1), Do.nextSkin());
+                  this.isCineCam ||
+                    (window.SRMultiplayer &&
+                      window.SRMultiplayer.isWeatherLocked()) ||
+                    ((p.key[u.E] = !1), Do.nextSkin());
                 }),
                 p.addListener(u.Q, () => {
-                  this.isCineCam || ((p.key[u.Q] = !1), Do.prevSkin());
+                  this.isCineCam ||
+                    (window.SRMultiplayer &&
+                      window.SRMultiplayer.isWeatherLocked()) ||
+                    ((p.key[u.Q] = !1), Do.prevSkin());
                 }),
                 dr.addListener("seed", () => {
                   Jr.recordSeed(dr.value.seed), this.regenerateAll();
@@ -18787,7 +18902,9 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                 } else this.loadInactivityTimer = 0;
                 (this.prevLoadProg = this.fineLoadProgress),
                   (this.loadLoopCount = 0),
-                  this.render(),
+                  window.SRMultiplayer &&
+                window.SRMultiplayer.update(e, this.camController.camera),
+              this.render(),
                   this.stats.update();
               } catch (Tc) {
                 return (
@@ -18983,9 +19100,12 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                   void f.retire()
                 );
               }
+              window.SRMultiplayer &&
+                window.SRMultiplayer.update(e, this.camController.camera),
               this.render(),
-                this.stats.update(),
-                (Vi["draw-calls"] = this.renderer.info.render.calls),
+                El.active &&
+                  (this.stats.update(),
+                  (Vi["draw-calls"] = this.renderer.info.render.calls)),
                 this.fpsTracker++,
                 (this.statsTimer += e),
                 this.statsTimer >= 5 && this.updateStats();
@@ -19263,10 +19383,35 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                       children: "endless driving zen",
                     }),
                     t
-                      ? Object(Ul.jsx)(_l, {
-                          loadProgress: s,
-                          gameHasBegun: i,
-                          onBegin: e,
+                      ? Object(Ul.jsxs)(Ul.Fragment, {
+                          children: [
+                            Object(Ul.jsx)(_l, {
+                              loadProgress: s,
+                              gameHasBegun: i,
+                              onBegin: e,
+                            }),
+                            Object(Ul.jsxs)("div", {
+                              id: "splash-secondary-row",
+                              children: [
+                                Object(Ul.jsx)(MpSplashBtn, { onBegin: e }),
+                                Object(Ul.jsx)(GarageSplashBtn, {}),
+                              ],
+                            }),
+                            Object(Ul.jsxs)("div", {
+                              id: "splash-mod-credit",
+                              children: [
+                                Object(Ul.jsx)("span", {
+                                  children: "modded by ninsara-dev",
+                                }),
+                                Object(Ul.jsx)("a", {
+                                  href: "https://github.com/ninsara-dev",
+                                  target: "_blank",
+                                  rel: "noopener noreferrer",
+                                  children: "https://github.com/ninsara-dev",
+                                }),
+                              ],
+                            }),
+                          ],
                         })
                       : Object(Ul.jsx)($l, {}),
                     Object(Ul.jsxs)("a", {
@@ -19940,16 +20085,25 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
               }),
             })
           ),
-          Hd = () =>
-            Object(Ul.jsxs)("div", {
+          Hd = () => {
+            const mp = useMpSnapshot();
+            return Object(Ul.jsxs)("div", {
               id: "menu-bar-left",
               children: [
                 Object(Ul.jsx)(Qd, {}),
-                Object(Ul.jsx)("div", { className: "menu-bar-vertical-divider" }),
-                Object(Ul.jsx)(Kd, {}),
-                Object(Ul.jsx)(_d, {}),
+                !mp.inRoom &&
+                  Object(Ul.jsxs)(Ul.Fragment, {
+                    children: [
+                      Object(Ul.jsx)("div", {
+                        className: "menu-bar-vertical-divider",
+                      }),
+                      Object(Ul.jsx)(Kd, {}),
+                      Object(Ul.jsx)(_d, {}),
+                    ],
+                  }),
               ],
-            }),
+            });
+          },
           Qd = () => {
             const [e, t] = Object(s.useState)(!1),
               [i, a] = Object(s.useState)(Ze),
@@ -20307,13 +20461,17 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
               );
             const h = Object(s.useCallback)(
                 (t, i) => {
-                  dr.set("skin", e.skins[t]), dr.set("weatherIndex", i);
+                  (window.SRMultiplayer &&
+                    window.SRMultiplayer.isWeatherLocked()) ||
+                    (dr.set("skin", e.skins[t]), dr.set("weatherIndex", i));
                 },
                 [e]
               ),
               r = Object(s.useCallback)(
                 (t) => {
-                  dr.set("skin", e.skins[t]), dr.set("weatherIndex", 0);
+                  (window.SRMultiplayer &&
+                    window.SRMultiplayer.isWeatherLocked()) ||
+                    (dr.set("skin", e.skins[t]), dr.set("weatherIndex", 0));
                 },
                 [e]
               );
@@ -20379,7 +20537,11 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                         selected: t == e,
                         icon: wr[t].icon,
                         label: t.toLowerCase(),
-                        onMouseDown: () => jr.set("type", t),
+                        onMouseDown: () => {
+                          (window.SRMultiplayer &&
+                            window.SRMultiplayer.isVehicleLocked()) ||
+                            jr.set("type", t);
+                        },
                       },
                       "veh-type-" + t
                     )
@@ -20401,6 +20563,7 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                 Object(Ul.jsx)(Bd, {}),
                 Object(Ul.jsx)(tc, {}),
                 Object(Ul.jsx)(ec, {}),
+                Object(Ul.jsx)(MpMenuBtn, {}),
                 Object(Ul.jsx)("div", { className: "menu-bar-vertical-divider" }),
                 Object(Ul.jsx)(ac, { toggleSplash: e }),
               ],
@@ -21692,6 +21855,1099 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
               : Object(Ul.jsx)(Ul.Fragment, { children: " " })
           );
         };
+        const engineExports = {
+          THREE: r,
+          OBJLoader: Xi.a,
+          scene: qr,
+          world: Do,
+          localVehicle: z,
+          worldState: Ke,
+          sceneConfig: dr,
+          vehicleConfig: jr,
+          vehicleDefs: wr,
+          ticker: f,
+          input: p,
+          materials: Cl,
+          loadTexture: F,
+          setSeed: Qe,
+          getSeed: () => Ze,
+          triggerMixedTerrainTransition: (skin, weatherKey, weatherIndex) => {
+            Do &&
+              Do.scene &&
+              Do.scene.startMixedTransition &&
+              Do.scene.startMixedTransition(skin, weatherKey, weatherIndex);
+          },
+        };
+        window.SRGarage && window.SRGarage.bindEngine(engineExports);
+        window.SRMultiplayer &&
+          window.SRMultiplayer.bindEngine(engineExports);
+        const pingClass = (ms) => {
+            if (null == ms || ms <= 0) return "mp-ping mp-ping-good";
+            return ms < 65
+              ? "mp-ping mp-ping-good"
+              : ms < 145
+              ? "mp-ping mp-ping-mid"
+              : "mp-ping mp-ping-high";
+          },
+          useMpSnapshot = () => {
+            const [mp, setMp] = Object(s.useState)(() =>
+              window.SRMultiplayer
+                ? window.SRMultiplayer.getSnapshot()
+                : { inRoom: !1, modalOpen: !1, players: [], publicRooms: [] }
+            );
+            return (
+              Object(s.useEffect)(
+                () =>
+                  window.SRMultiplayer
+                    ? window.SRMultiplayer.subscribe(setMp)
+                    : () => {},
+                []
+              ),
+              mp
+            );
+          },
+          GarageSplashBtn = () =>
+            Object(Ul.jsx)("div", {
+              id: "splash-garage-btn",
+              onClick: (ev) => {
+                ev.preventDefault();
+                window.SRGarage && window.SRGarage.open(jr.value.type);
+              },
+              children: "garage",
+            }),
+          MpSplashBtn = ({ onBegin: onBegin }) => {
+            const mp = useMpSnapshot();
+            return Object(Ul.jsx)("div", {
+              id: "splash-mp-btn",
+              className: mp.inRoom ? "splash-mp-active" : "",
+              onClick: (ev) => {
+                ev.preventDefault();
+                window.SRMultiplayer &&
+                  window.SRMultiplayer.setModalOpen(!0);
+              },
+              children: mp.inRoom
+                ? "multiplayer (" +
+                  mp.roomCode +
+                  " • " +
+                  mp.players.length +
+                  "/4)"
+                : "multiplayer",
+            });
+          },
+          MpMenuBtn = () => {
+            const mp = useMpSnapshot();
+            return Object(Ul.jsxs)("div", {
+              className: mp.inRoom
+                ? "menu-item mp-menu-btn mp-menu-live"
+                : "menu-item mp-menu-btn",
+              title: mp.inRoom
+                ? "Multiplayer Room " + mp.roomCode
+                : "Multiplayer",
+              onMouseDown: (ev) => {
+                ev.preventDefault();
+                window.SRMultiplayer &&
+                  window.SRMultiplayer.setModalOpen(!mp.modalOpen);
+              },
+              children: [
+                Object(Ul.jsx)("span", {
+                  className: "mp-menu-label",
+                  children: mp.inRoom ? mp.roomCode : "MP",
+                }),
+                mp.inRoom &&
+                  Object(Ul.jsx)("span", {
+                    className: "mp-menu-count",
+                    children: mp.players.length + "/4",
+                  }),
+              ],
+            });
+          },
+          MpHUD = ({ mp: mp }) => {
+            const [copied, setCopied] = Object(s.useState)(!1);
+            if (!mp || !mp.inRoom) return null;
+            return Object(Ul.jsxs)("div", {
+              id: "mp-hud",
+              onMouseEnter: () => p.setMouseEnabled(!1),
+              onMouseLeave: () => p.setMouseEnabled(!0),
+              children: [
+                Object(Ul.jsxs)("div", {
+                  id: "mp-hud-header",
+                  children: [
+                    Object(Ul.jsxs)("div", {
+                      id: "mp-hud-title",
+                      children: [
+                        Object(Ul.jsx)("span", {
+                          className: mp.wsConnected
+                            ? "mp-ws-dot mp-ws-on"
+                            : "mp-ws-dot mp-ws-off",
+                        }),
+                        "ROOM ",
+                        mp.roomCode,
+                      ],
+                    }),
+                    Object(Ul.jsxs)("div", {
+                      id: "mp-hud-actions",
+                      children: [
+                        Object(Ul.jsx)("span", {
+                          className: "mp-hud-cap",
+                          children: mp.players.length + "/4",
+                        }),
+                        Object(Ul.jsx)("button", {
+                          className: "mp-hud-btn",
+                          type: "button",
+                          onMouseDown: (ev) => {
+                            ev.stopPropagation();
+                            navigator.clipboard &&
+                              navigator.clipboard
+                                .writeText(mp.roomCode)
+                                .then(() => {
+                                  setCopied(!0);
+                                  setTimeout(() => setCopied(!1), 1500);
+                                })
+                                .catch(() => {});
+                          },
+                          children: copied ? "copied" : "copy",
+                        }),
+                        Object(Ul.jsx)("button", {
+                          className: "mp-hud-btn",
+                          type: "button",
+                          onMouseDown: (ev) => {
+                            ev.stopPropagation();
+                            window.SRMultiplayer &&
+                              window.SRMultiplayer.setModalOpen(!0);
+                          },
+                          children: "menu",
+                        }),
+                      ],
+                    }),
+                  ],
+                }),
+                mp.room &&
+                  Object(Ul.jsx)("div", {
+                    id: "mp-hud-meta",
+                    children:
+                      (mp.currentWeatherLabel ||
+                        mp.room.weatherLabel ||
+                        "Summer") +
+                      (mp.room.mixedTerrain ? " (Mixed)" : ""),
+                  }),
+                Object(Ul.jsx)("div", {
+                  id: "mp-hud-list",
+                  children: mp.players.map((pl) =>
+                    Object(Ul.jsxs)(
+                      "div",
+                      {
+                        className: pl.isLocal
+                          ? "mp-hud-row mp-hud-self"
+                          : "mp-hud-row",
+                        children: [
+                          Object(Ul.jsx)("span", {
+                            className: "mp-hud-dot",
+                            style: { backgroundColor: pl.color || "#4ecdc4" },
+                          }),
+                          Object(Ul.jsxs)("div", {
+                            className: "mp-hud-info",
+                            children: [
+                              Object(Ul.jsxs)("div", {
+                                className: "mp-hud-name-line",
+                                children: [
+                                  Object(Ul.jsx)("span", {
+                                    className: "mp-hud-name",
+                                    children: pl.name,
+                                  }),
+                                  pl.isHost &&
+                                    Object(Ul.jsx)("span", {
+                                      className: "mp-badge",
+                                      children: "HOST",
+                                    }),
+                                  pl.pingMs > 0 &&
+                                    Object(Ul.jsx)("span", {
+                                      className: pingClass(pl.pingMs),
+                                      children: pl.pingMs + "ms",
+                                    }),
+                                ],
+                              }),
+                              Object(Ul.jsx)("div", {
+                                className: "mp-hud-sub",
+                                children:
+                                  (pl.vehicle || "Roadster") +
+                                  (pl.isLocal
+                                    ? " • you"
+                                    : null != pl.distanceMeters
+                                    ? " • " +
+                                      (pl.distanceMeters >= 1e3
+                                        ? (pl.distanceMeters / 1e3).toFixed(1) +
+                                          " km"
+                                        : pl.distanceMeters + " m")
+                                    : " • syncing"),
+                              }),
+                            ],
+                          }),
+                          !pl.isLocal &&
+                            Object(Ul.jsx)("button", {
+                              className: "mp-hud-warp",
+                              type: "button",
+                              title: "Teleport near " + pl.name,
+                              onMouseDown: (ev) => {
+                                ev.stopPropagation();
+                                window.SRMultiplayer &&
+                                  window.SRMultiplayer.warpToPlayer(pl.id);
+                              },
+                              children: "go",
+                            }),
+                        ],
+                      },
+                      pl.id
+                    )
+                  ),
+                }),
+              ],
+            });
+          },
+          MpModal = ({ mp: mp, isSplash: isSplash, onEnterWorld: onEnterWorld }) => {
+            const [tab, setTab] = Object(s.useState)("browse");
+            const [nameInput, setNameInput] = Object(s.useState)(
+              mp.playerName || "Driver"
+            );
+            const [hostVeh, setHostVeh] = Object(s.useState)(
+              jr.value.type || "Roadster"
+            );
+            const [visibility, setVisibility] = Object(s.useState)("public");
+            const [lockVeh, setLockVeh] = Object(s.useState)(!0);
+            const [lockWeather, setLockWeather] = Object(s.useState)(!0);
+            const [selectedPreset, setSelectedPreset] = Object(s.useState)(
+              "summer-day"
+            );
+            const [hostTopo, setHostTopo] = Object(s.useState)(
+              dr.value.topography || "normal"
+            );
+            const [hostSeed, setHostSeed] = Object(s.useState)(Ze);
+            const [joinCode, setJoinCode] = Object(s.useState)("");
+            const [selectedPublicCode, setSelectedPublicCode] = Object(
+              s.useState
+            )("");
+            const [copied, setCopied] = Object(s.useState)(!1);
+            const vehicleKeys = Object.keys(wr);
+            const presets =
+              (window.SRMultiplayer &&
+                window.SRMultiplayer.getWeatherPresets()) ||
+              [];
+            const hasTypedCode = joinCode.trim().length > 0;
+            const targetJoinCode = hasTypedCode
+              ? joinCode.trim()
+              : selectedPublicCode;
+
+            return (
+              Object(s.useEffect)(() => {
+                setNameInput(mp.playerName || "Driver");
+              }, [mp.playerName]),
+              Object(Ul.jsx)("div", {
+                id: "mp-modal-backdrop",
+                onMouseDown: (ev) => {
+                  ev.target === ev.currentTarget &&
+                    window.SRMultiplayer &&
+                    window.SRMultiplayer.setModalOpen(!1);
+                },
+                children: Object(Ul.jsxs)("div", {
+                  id: "mp-modal",
+                  className: "mp-modal-wide",
+                  onMouseDown: (ev) => ev.stopPropagation(),
+                  children: [
+                    Object(Ul.jsxs)("div", {
+                      id: "mp-modal-header",
+                      children: [
+                        Object(Ul.jsx)("div", {
+                          id: "mp-modal-title",
+                          children: "MULTIPLAYER",
+                        }),
+                        Object(Ul.jsx)("button", {
+                          id: "mp-modal-close",
+                          type: "button",
+                          onClick: () =>
+                            window.SRMultiplayer &&
+                            window.SRMultiplayer.setModalOpen(!1),
+                          children: "×",
+                        }),
+                      ],
+                    }),
+                    Object(Ul.jsxs)("div", {
+                      className: "mp-top-meta-row",
+                      children: [
+                        Object(Ul.jsxs)("div", {
+                          className: "mp-field mp-name-field",
+                          children: [
+                            Object(Ul.jsx)("label", {
+                              className: "mp-label",
+                              children: "DRIVER NAME",
+                            }),
+                            Object(Ul.jsx)("input", {
+                              className: "mp-input",
+                              type: "text",
+                              maxLength: 18,
+                              value: nameInput,
+                              onChange: (ev) => {
+                                setNameInput(ev.target.value);
+                                window.SRMultiplayer &&
+                                  window.SRMultiplayer.setPlayerName(
+                                    ev.target.value
+                                  );
+                              },
+                              onFocus: () => p.lockKeys(),
+                              onBlur: () => p.unlockKeys(),
+                            }),
+                          ],
+                        }),
+                        Object(Ul.jsxs)("div", {
+                          className: "mp-device-pill",
+                          children: [
+                            Object(Ul.jsx)("div", {
+                              className: "mp-label",
+                              children: "LOBBY LIMIT",
+                            }),
+                            Object(Ul.jsx)("div", {
+                              className: "mp-device-val",
+                              children: "4 Players • Online WSS",
+                            }),
+                          ],
+                        }),
+                      ],
+                    }),
+                    mp.inRoom
+                      ? Object(Ul.jsxs)("div", {
+                          id: "mp-room-view",
+                          children: [
+                            Object(Ul.jsxs)("div", {
+                              id: "mp-room-banner",
+                              children: [
+                                Object(Ul.jsxs)("div", {
+                                  children: [
+                                    Object(Ul.jsx)("div", {
+                                      className: "mp-label",
+                                      children:
+                                        "4-DIGIT ROOM ID • " +
+                                        (
+                                          (mp.room && mp.room.visibility) ||
+                                          "public"
+                                        ).toUpperCase(),
+                                    }),
+                                    Object(Ul.jsx)("div", {
+                                      id: "mp-room-code",
+                                      children: mp.roomCode,
+                                    }),
+                                  ],
+                                }),
+                                Object(Ul.jsxs)("div", {
+                                  className: "mp-banner-btns",
+                                  children: [
+                                    mp.isHost &&
+                                      Object(Ul.jsx)("button", {
+                                        className: "mp-btn mp-btn-secondary",
+                                        type: "button",
+                                        onClick: () => {
+                                          const nextV =
+                                            (mp.room &&
+                                              mp.room.visibility) === "private"
+                                              ? "public"
+                                              : "private";
+                                          window.SRMultiplayer &&
+                                            window.SRMultiplayer.setRoomVisibility(
+                                              nextV
+                                            );
+                                        },
+                                        children:
+                                          (mp.room && mp.room.visibility) ===
+                                          "private"
+                                            ? "MAKE PUBLIC"
+                                            : "MAKE PRIVATE",
+                                      }),
+                                    Object(Ul.jsx)("button", {
+                                      className: "mp-btn mp-btn-secondary",
+                                      type: "button",
+                                      onClick: () => {
+                                        navigator.clipboard &&
+                                          navigator.clipboard
+                                            .writeText(mp.roomCode)
+                                            .then(() => {
+                                              setCopied(!0);
+                                              setTimeout(
+                                                () => setCopied(!1),
+                                                1500
+                                              );
+                                            })
+                                            .catch(() => {});
+                                      },
+                                      children: copied
+                                        ? "COPIED"
+                                        : "COPY CODE",
+                                    }),
+                                  ],
+                                }),
+                              ],
+                            }),
+                            Object(Ul.jsxs)("div", {
+                              className: "mp-meta-line",
+                              children: [
+                                Object(Ul.jsx)("span", {
+                                  className: mp.wsConnected
+                                    ? "mp-ws-dot mp-ws-on"
+                                    : "mp-ws-dot mp-ws-off",
+                                }),
+                                mp.wsConnected
+                                  ? "WebSocket 60Hz Live"
+                                  : "Connecting WebSocket...",
+                                " • ",
+                                mp.namespace,
+                              ],
+                            }),
+                            mp.room &&
+                              Object(Ul.jsxs)("div", {
+                                className: "mp-room-specs",
+                                children: [
+                                  Object(Ul.jsx)("span", {
+                                    children:
+                                      "World: " +
+                                      (mp.room.sceneName || "Hills") +
+                                      " (" +
+                                      (mp.room.topography || "normal") +
+                                      ")",
+                                  }),
+                                  Object(Ul.jsx)("span", {
+                                    children:
+                                      "Weather: " +
+                                      (mp.currentWeatherLabel ||
+                                        mp.room.weatherLabel ||
+                                        "Summer • Day"),
+                                  }),
+                                  Object(Ul.jsx)("span", {
+                                    children: "Seed: " + (mp.room.seed || "-"),
+                                  }),
+                                  Object(Ul.jsx)("span", {
+                                    children:
+                                      "Vehicle: " +
+                                      (mp.room.vehicle || "Roadster") +
+                                      (mp.room.lockVehicle
+                                        ? " (Locked)"
+                                        : " (Free)"),
+                                  }),
+                                ],
+                              }),
+                            mp.isHost &&
+                              Object(Ul.jsxs)("div", {
+                                className: "mp-field",
+                                children: [
+                                  Object(Ul.jsx)("label", {
+                                    className: "mp-label",
+                                    children: "HOST VEHICLE RUNNING",
+                                  }),
+                                  Object(Ul.jsx)("div", {
+                                    className: "mp-veh-grid",
+                                    children: vehicleKeys.map((vk) =>
+                                      Object(Ul.jsxs)(
+                                        "button",
+                                        {
+                                          type: "button",
+                                          className:
+                                            ((mp.room && mp.room.vehicle) ||
+                                              jr.value.type) === vk
+                                              ? "mp-veh-btn mp-veh-selected"
+                                              : "mp-veh-btn",
+                                          onClick: () =>
+                                            window.SRMultiplayer &&
+                                            window.SRMultiplayer.setHostVehicle(
+                                              vk
+                                            ),
+                                          children: [
+                                            Object(Ul.jsx)("img", {
+                                              src: wr[vk].icon,
+                                              alt: "",
+                                              className: "mp-veh-icon",
+                                            }),
+                                            Object(Ul.jsx)("span", {
+                                              children: vk,
+                                            }),
+                                          ],
+                                        },
+                                        vk
+                                      )
+                                    ),
+                                  }),
+                                  Object(Ul.jsxs)("label", {
+                                    className: "mp-check-row",
+                                    children: [
+                                      Object(Ul.jsx)("input", {
+                                        type: "checkbox",
+                                        checked: !!(
+                                          mp.room && mp.room.lockVehicle
+                                        ),
+                                        onChange: (ev) =>
+                                          window.SRMultiplayer &&
+                                          window.SRMultiplayer.setHostVehicle(
+                                            (mp.room && mp.room.vehicle) ||
+                                              jr.value.type,
+                                            ev.target.checked
+                                          ),
+                                      }),
+                                      "Vehicle cannot be edited when driving (Locked)",
+                                    ],
+                                  }),
+                                ],
+                              }),
+                            Object(Ul.jsxs)("div", {
+                              className: "mp-field",
+                              children: [
+                                Object(Ul.jsx)("label", {
+                                  className: "mp-label",
+                                  children:
+                                    "PLAYER LIST (" +
+                                    mp.players.length +
+                                    "/4 MAX)",
+                                }),
+                                Object(Ul.jsx)("div", {
+                                  className: "mp-player-list",
+                                  children: mp.players.map((pl) =>
+                                    Object(Ul.jsxs)(
+                                      "div",
+                                      {
+                                        className: "mp-player-item",
+                                        children: [
+                                          Object(Ul.jsxs)("div", {
+                                            className: "mp-player-left",
+                                            children: [
+                                              Object(Ul.jsx)("span", {
+                                                className: "mp-hud-dot",
+                                                style: {
+                                                  backgroundColor:
+                                                    pl.color || "#4ecdc4",
+                                                },
+                                              }),
+                                              Object(Ul.jsx)("span", {
+                                                children: pl.name,
+                                              }),
+                                              pl.isHost &&
+                                                Object(Ul.jsx)("span", {
+                                                  className: "mp-badge",
+                                                  children: "HOST",
+                                                }),
+                                              pl.isLocal &&
+                                                Object(Ul.jsx)("span", {
+                                                  className: "mp-badge",
+                                                  children: "YOU",
+                                                }),
+                                            ],
+                                          }),
+                                          Object(Ul.jsxs)("div", {
+                                            className: "mp-player-right",
+                                            children: [
+                                              pl.vehicle || "Roadster",
+                                              pl.pingMs > 0 &&
+                                                Object(Ul.jsx)("span", {
+                                                  className: pingClass(
+                                                    pl.pingMs
+                                                  ),
+                                                  style: { marginLeft: "8px" },
+                                                  children: pl.pingMs + " ms",
+                                                }),
+                                            ],
+                                          }),
+                                        ],
+                                      },
+                                      pl.id
+                                    )
+                                  ),
+                                }),
+                              ],
+                            }),
+                            Object(Ul.jsxs)("div", {
+                              className: "mp-btn-row",
+                              children: [
+                                Object(Ul.jsx)("button", {
+                                  type: "button",
+                                  className: "mp-btn mp-btn-primary",
+                                  onClick: () => {
+                                    window.SRMultiplayer &&
+                                      window.SRMultiplayer.setModalOpen(!1);
+                                    onEnterWorld && onEnterWorld();
+                                  },
+                                  children: isSplash
+                                    ? "DRIVE NOW"
+                                    : "RESUME DRIVING",
+                                }),
+                                Object(Ul.jsx)("button", {
+                                  type: "button",
+                                  className: "mp-btn mp-btn-danger",
+                                  onClick: () =>
+                                    window.SRMultiplayer &&
+                                    window.SRMultiplayer.leaveGame(),
+                                  children: "LEAVE ROOM",
+                                }),
+                              ],
+                            }),
+                          ],
+                        })
+                      : Object(Ul.jsxs)(Ul.Fragment, {
+                          children: [
+                            Object(Ul.jsxs)("div", {
+                              className: "mp-tabs",
+                              children: [
+                                Object(Ul.jsx)("button", {
+                                  type: "button",
+                                  className:
+                                    "browse" === tab
+                                      ? "mp-tab mp-tab-active"
+                                      : "mp-tab",
+                                  onClick: () => {
+                                    setTab("browse");
+                                    window.SRMultiplayer &&
+                                      window.SRMultiplayer.refreshPublicRooms();
+                                  },
+                                  children: "PUBLIC ROOMS & JOIN",
+                                }),
+                                Object(Ul.jsx)("button", {
+                                  type: "button",
+                                  className:
+                                    "host" === tab
+                                      ? "mp-tab mp-tab-active"
+                                      : "mp-tab",
+                                  onClick: () => setTab("host"),
+                                  children: "CREATE ROOM",
+                                }),
+                              ],
+                            }),
+                            "browse" === tab
+                              ? Object(Ul.jsxs)("div", {
+                                  className: "mp-tab-body",
+                                  children: [
+                                    Object(Ul.jsxs)("div", {
+                                      className: "mp-join-bar",
+                                      children: [
+                                        Object(Ul.jsx)("input", {
+                                          className: "mp-input mp-code-inline",
+                                          type: "text",
+                                          inputMode: "numeric",
+                                          maxLength: 4,
+                                          placeholder: "Enter 4-digit code",
+                                          value: joinCode,
+                                          onChange: (ev) =>
+                                            setJoinCode(
+                                              ev.target.value
+                                                .replace(/\D/g, "")
+                                                .slice(0, 4)
+                                            ),
+                                          onFocus: () => p.lockKeys(),
+                                          onBlur: () => p.unlockKeys(),
+                                        }),
+                                        Object(Ul.jsx)("button", {
+                                          type: "button",
+                                          className:
+                                            "mp-btn mp-btn-primary mp-join-action",
+                                          disabled:
+                                            mp.busy ||
+                                            4 !== targetJoinCode.length,
+                                          onClick: () => {
+                                            window.SRMultiplayer &&
+                                              window.SRMultiplayer.joinGame(
+                                                targetJoinCode
+                                              ).then((ok) => {
+                                                ok &&
+                                                  (window.SRMultiplayer.setModalOpen(
+                                                    !1
+                                                  ),
+                                                  onEnterWorld &&
+                                                    onEnterWorld());
+                                              });
+                                          },
+                                          children: mp.busy
+                                            ? "JOINING..."
+                                            : "JOIN ROOM",
+                                        }),
+                                        Object(Ul.jsx)("button", {
+                                          type: "button",
+                                          className:
+                                            "mp-btn mp-btn-secondary mp-create-switch",
+                                          onClick: () => setTab("host"),
+                                          children: "CREATE ROOM",
+                                        }),
+                                      ],
+                                    }),
+                                    Object(Ul.jsxs)("div", {
+                                      className: "mp-pub-head",
+                                      children: [
+                                        Object(Ul.jsx)("span", {
+                                          className: "mp-label",
+                                          style: { marginBottom: 0 },
+                                          children: hasTypedCode
+                                            ? "OPEN PUBLIC ROOMS (DISABLED WHILE CODE ENTERED)"
+                                            : "OPEN PUBLIC ROOMS (" +
+                                              mp.publicRooms.length +
+                                              ")",
+                                        }),
+                                        Object(Ul.jsx)("button", {
+                                          type: "button",
+                                          className: "mp-hud-btn",
+                                          onClick: () =>
+                                            window.SRMultiplayer &&
+                                            window.SRMultiplayer.refreshPublicRooms(),
+                                          children: mp.loadingPublicRooms
+                                            ? "loading..."
+                                            : "refresh",
+                                        }),
+                                      ],
+                                    }),
+                                    Object(Ul.jsx)("div", {
+                                      className: hasTypedCode
+                                        ? "mp-public-list mp-rooms-disabled"
+                                        : "mp-public-list",
+                                      children:
+                                        0 === mp.publicRooms.length
+                                          ? Object(Ul.jsx)("div", {
+                                              className: "mp-empty-rooms",
+                                              children: mp.loadingPublicRooms
+                                                ? "Searching MantleDB for open public rooms..."
+                                                : "No open public rooms right now. Click CREATE ROOM to host one!",
+                                            })
+                                          : mp.publicRooms.map((rm) =>
+                                              Object(Ul.jsxs)(
+                                                "div",
+                                                {
+                                                  className:
+                                                    !hasTypedCode &&
+                                                    selectedPublicCode ===
+                                                      rm.code
+                                                      ? "mp-pub-card mp-pub-selected"
+                                                      : "mp-pub-card",
+                                                  onClick: () => {
+                                                    hasTypedCode ||
+                                                      setSelectedPublicCode(
+                                                        rm.code
+                                                      );
+                                                  },
+                                                  children: [
+                                                    Object(Ul.jsxs)("div", {
+                                                      className:
+                                                        "mp-pub-card-top",
+                                                      children: [
+                                                        Object(Ul.jsx)(
+                                                          "strong",
+                                                          {
+                                                            children:
+                                                              "Room " + rm.code,
+                                                          }
+                                                        ),
+                                                        Object(Ul.jsx)("span", {
+                                                          className: "mp-badge",
+                                                          children:
+                                                            (rm.playerCount ||
+                                                              1) +
+                                                            "/" +
+                                                            (rm.maxPlayers ||
+                                                              4),
+                                                        }),
+                                                      ],
+                                                    }),
+                                                    Object(Ul.jsx)("div", {
+                                                      className:
+                                                        "mp-pub-card-sub",
+                                                      children:
+                                                        (rm.hostName ||
+                                                          "Host") +
+                                                        " • " +
+                                                        (rm.vehicle ||
+                                                          "Roadster") +
+                                                        " • " +
+                                                        (rm.weatherLabel ||
+                                                          rm.sceneName) +
+                                                        " (" +
+                                                        (rm.topography ||
+                                                          "normal") +
+                                                        ")",
+                                                    }),
+                                                  ],
+                                                },
+                                                rm.code
+                                              )
+                                            ),
+                                    }),
+                                  ],
+                                })
+                              : Object(Ul.jsxs)("div", {
+                                  className: "mp-tab-body",
+                                  children: [
+                                    Object(Ul.jsxs)("div", {
+                                      className: "mp-row-2",
+                                      children: [
+                                        Object(Ul.jsxs)("div", {
+                                          className: "mp-field",
+                                          children: [
+                                            Object(Ul.jsx)("label", {
+                                              className: "mp-label",
+                                              children: "ROOM VISIBILITY",
+                                            }),
+                                            Object(Ul.jsxs)("div", {
+                                              className: "mp-vis-toggle",
+                                              children: [
+                                                Object(Ul.jsx)("button", {
+                                                  type: "button",
+                                                  className:
+                                                    "public" === visibility
+                                                      ? "mp-vis-btn active"
+                                                      : "mp-vis-btn",
+                                                  onClick: () =>
+                                                    setVisibility("public"),
+                                                  children: "Public",
+                                                }),
+                                                Object(Ul.jsx)("button", {
+                                                  type: "button",
+                                                  className:
+                                                    "private" === visibility
+                                                      ? "mp-vis-btn active"
+                                                      : "mp-vis-btn",
+                                                  onClick: () =>
+                                                    setVisibility("private"),
+                                                  children: "Private",
+                                                }),
+                                              ],
+                                            }),
+                                          ],
+                                        }),
+                                        Object(Ul.jsxs)("div", {
+                                          className: "mp-field",
+                                          children: [
+                                            Object(Ul.jsx)("label", {
+                                              className: "mp-label",
+                                              children: "ROAD COMPLEXITY",
+                                            }),
+                                            Object(Ul.jsx)("div", {
+                                              className: "mp-vis-toggle",
+                                              children: ["easy", "normal", "hard"].map(
+                                                (tp, idx) =>
+                                                  Object(Ul.jsx)(
+                                                    "button",
+                                                    {
+                                                      type: "button",
+                                                      className:
+                                                        hostTopo === tp
+                                                          ? "mp-vis-btn active"
+                                                          : "mp-vis-btn",
+                                                      onClick: () =>
+                                                        setHostTopo(tp),
+                                                      children: [
+                                                        "CASUAL",
+                                                        "NORMAL",
+                                                        "HARD",
+                                                      ][idx],
+                                                    },
+                                                    tp
+                                                  )
+                                              ),
+                                            }),
+                                          ],
+                                        }),
+                                      ],
+                                    }),
+                                    Object(Ul.jsxs)("div", {
+                                      className: "mp-field",
+                                      children: [
+                                        Object(Ul.jsx)("label", {
+                                          className: "mp-label",
+                                          children: "SELECT VEHICLE RUNNING",
+                                        }),
+                                        Object(Ul.jsx)("div", {
+                                          className: "mp-veh-grid",
+                                          children: vehicleKeys.map((vk) =>
+                                            Object(Ul.jsxs)(
+                                              "button",
+                                              {
+                                                type: "button",
+                                                className:
+                                                  hostVeh === vk
+                                                    ? "mp-veh-btn mp-veh-selected"
+                                                    : "mp-veh-btn",
+                                                onClick: () => setHostVeh(vk),
+                                                children: [
+                                                  Object(Ul.jsx)("img", {
+                                                    src: wr[vk].icon,
+                                                    alt: "",
+                                                    className: "mp-veh-icon",
+                                                  }),
+                                                  Object(Ul.jsx)("span", {
+                                                    children: vk,
+                                                  }),
+                                                ],
+                                              },
+                                              vk
+                                            )
+                                          ),
+                                        }),
+                                      ],
+                                    }),
+                                    Object(Ul.jsxs)("div", {
+                                      className: "mp-field",
+                                      children: [
+                                        Object(Ul.jsx)("label", {
+                                          className: "mp-label",
+                                          children:
+                                            "WEATHER & TIME SNAPSHOTS (OR MIXED TERRAIN)",
+                                        }),
+                                        Object(Ul.jsx)("div", {
+                                          className: "mp-weather-grid",
+                                          children: presets.map((pr) =>
+                                            Object(Ul.jsxs)(
+                                              "button",
+                                              {
+                                                type: "button",
+                                                className:
+                                                  selectedPreset === pr.id
+                                                    ? "mp-weather-card selected"
+                                                    : "mp-weather-card",
+                                                onClick: () =>
+                                                  setSelectedPreset(pr.id),
+                                                children: [
+                                                  Object(Ul.jsxs)("div", {
+                                                    className:
+                                                      "mp-snap-preview",
+                                                    style: {
+                                                      background:
+                                                        "linear-gradient(180deg, " +
+                                                        pr.skyTop +
+                                                        " 0%, " +
+                                                        pr.skyBot +
+                                                        " 60%, " +
+                                                        pr.groundCol +
+                                                        " 60%, " +
+                                                        pr.groundCol +
+                                                        " 100%)",
+                                                    },
+                                                    children: [
+                                                      Object(Ul.jsx)("span", {
+                                                        className: "mp-snap-sun",
+                                                        style: {
+                                                          background: pr.sunCol,
+                                                        },
+                                                      }),
+                                                      Object(Ul.jsx)("span", {
+                                                        className:
+                                                          "mp-snap-road",
+                                                      }),
+                                                      pr.isBeta &&
+                                                        Object(Ul.jsx)(
+                                                          "span",
+                                                          {
+                                                            className:
+                                                              "mp-beta-tag",
+                                                            children: "BETA",
+                                                          }
+                                                        ),
+                                                    ],
+                                                  }),
+                                                  Object(Ul.jsx)("div", {
+                                                    className: "mp-snap-label",
+                                                    children: pr.label,
+                                                  }),
+                                                ],
+                                              },
+                                              pr.id
+                                            )
+                                          ),
+                                        }),
+                                      ],
+                                    }),
+                                    Object(Ul.jsxs)("div", {
+                                      className: "mp-seed-row",
+                                      children: [
+                                        Object(Ul.jsx)("span", {
+                                          className: "mp-label",
+                                          style: { marginBottom: 0 },
+                                          children: "SEED",
+                                        }),
+                                        Object(Ul.jsx)("input", {
+                                          className: "mp-input mp-seed-input",
+                                          type: "text",
+                                          maxLength: 24,
+                                          value: hostSeed,
+                                          onChange: (ev) =>
+                                            setHostSeed(ev.target.value),
+                                          onFocus: () => p.lockKeys(),
+                                          onBlur: () => p.unlockKeys(),
+                                        }),
+                                        Object(Ul.jsx)("button", {
+                                          type: "button",
+                                          className: "mp-hud-btn",
+                                          onClick: () =>
+                                            setHostSeed(
+                                              Date.now()
+                                                .toString(16)
+                                                .substring(3)
+                                            ),
+                                          children: "random",
+                                        }),
+                                      ],
+                                    }),
+                                    Object(Ul.jsxs)("label", {
+                                      className: "mp-check-row",
+                                      children: [
+                                        Object(Ul.jsx)("input", {
+                                          type: "checkbox",
+                                          checked: lockVeh,
+                                          onChange: (ev) =>
+                                            setLockVeh(ev.target.checked),
+                                        }),
+                                        "Vehicle cannot be edited when driving",
+                                      ],
+                                    }),
+                                    Object(Ul.jsxs)("label", {
+                                      className: "mp-check-row",
+                                      children: [
+                                        Object(Ul.jsx)("input", {
+                                          type: "checkbox",
+                                          checked:
+                                            "public" === visibility ||
+                                            lockWeather,
+                                          disabled: "public" === visibility,
+                                          onChange: (ev) =>
+                                            setLockWeather(ev.target.checked),
+                                        }),
+                                        "Lock weather (auto-locked in public rooms & mixed terrain)",
+                                      ],
+                                    }),
+                                    Object(Ul.jsx)("button", {
+                                      type: "button",
+                                      className: "mp-btn mp-btn-primary",
+                                      disabled: mp.busy,
+                                      onClick: () => {
+                                        window.SRMultiplayer &&
+                                          window.SRMultiplayer.hostGame({
+                                            vehicle: hostVeh,
+                                            lockVehicle: lockVeh,
+                                            lockWeather: lockWeather,
+                                            visibility: visibility,
+                                            presetId: selectedPreset,
+                                            topography: hostTopo,
+                                            seed: hostSeed,
+                                          }).catch(() => {});
+                                      },
+                                      children: mp.busy
+                                        ? "CREATING ROOM..."
+                                        : "CREATE ROOM & GET 4-DIGIT ID",
+                                    }),
+                                  ],
+                                }),
+                          ],
+                        }),
+                    mp.status &&
+                      !mp.error &&
+                      Object(Ul.jsx)("div", {
+                        className: "mp-status",
+                        children: mp.status,
+                      }),
+                    mp.error &&
+                      Object(Ul.jsx)("div", {
+                        className: "mp-error",
+                        children: mp.error,
+                      }),
+                  ],
+                }),
+              })
+            );
+          };
         const Ic = "reloading",
           Dc = null == window.localStorage.getItem(Ic);
         window.localStorage.removeItem(Ic);
@@ -21704,7 +22960,12 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
               [o, l] = Object(s.useState)(0),
               [d, c] = Object(s.useState)(null),
               [g, m] = Object(s.useState)(!Dc),
+              mp = useMpSnapshot(),
               x = Object(s.useCallback)(() => {
+                if (window.SRGarage && window.SRGarage.isOpen)
+                  return void window.SRGarage.close();
+                if (window.SRMultiplayer && window.SRMultiplayer.state.modalOpen)
+                  return void window.SRMultiplayer.setModalOpen(!1);
                 a ? f.resume(!0) : f.pause(!0), !g && a && m(!0), n(!a);
               }, [n, a, m, g]),
               v = Object(s.useCallback)(() => {
@@ -21768,6 +23029,17 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                         null === (e = i.current) || void 0 === e || e.beginGame();
                     },
                   }),
+                mp &&
+                  mp.modalOpen &&
+                  Object(Ul.jsx)(MpModal, {
+                    mp: mp,
+                    isSplash: a,
+                    onEnterWorld: () => {
+                      var e;
+                      a && x(),
+                        null === (e = i.current) || void 0 === e || e.beginGame();
+                    },
+                  }),
                 null !== d && Object(Ul.jsx)(kc, { msg: d }),
                 Object(Ul.jsxs)("div", {
                   id: "update-alert",
@@ -21803,6 +23075,7 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                         }),
                       }),
                       Object(Ul.jsx)(yc, {}),
+                      Object(Ul.jsx)(MpHUD, { mp: mp }),
                       Object(Ul.jsx)(jc, {}),
                       Object(Ul.jsx)(dc, { toggleSplash: x }),
                       Object(Ul.jsx)(ld, {}),
