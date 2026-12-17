@@ -1365,6 +1365,7 @@
       this.pingTimer = null;
       this.lastMixedSection = -1;
       this._pendingSpawnSlot = null;
+      this._pendingWeatherApply = null;
       this._suppressVehicleBroadcast = false;
       this._suppressWorldBroadcast = false;
 
@@ -1600,8 +1601,10 @@
       this._emit();
 
       try {
-        let targetSeed = seed || this.engine.getSeed();
-        if (randomizeSeed) {
+        let targetSeed = String(seed || this.engine.getSeed() || "")
+          .trim()
+          .replace(/[?\s]+/g, "");
+        if (randomizeSeed || !targetSeed) {
           targetSeed = Date.now().toString(16).substring(3);
         }
 
@@ -1627,15 +1630,25 @@
         }
         this.engine.sceneConfig.set("sceneName", targetScene, true);
         this.engine.sceneConfig.set("topography", targetTopo, true);
-        this.engine.sceneConfig.set("skin", targetSkin, true);
-        this.engine.sceneConfig.set("weatherIndex", targetWeatherIdx, true);
-        if (this.sceneController) {
-          if (worldChanged) {
-            this.sceneController.regenerateAll();
-          } else {
-            this.engine.sceneConfig.set("skin", targetSkin);
-            this.engine.sceneConfig.set("weatherIndex", targetWeatherIdx);
-          }
+        if (this.sceneController && worldChanged) {
+          this.engine.sceneConfig.set("skin", targetSkin, true);
+          this.engine.sceneConfig.set("weatherIndex", targetWeatherIdx, true);
+          this._pendingWeatherApply = {
+            skin: targetSkin,
+            weatherIndex: targetWeatherIdx,
+          };
+          this.sceneController.regenerateAll();
+        } else if (this.sceneController) {
+          this._pendingWeatherApply = null;
+          this.engine.sceneConfig.set("skin", targetSkin);
+          this.engine.sceneConfig.set("weatherIndex", targetWeatherIdx);
+        } else {
+          this.engine.sceneConfig.set("skin", targetSkin, true);
+          this.engine.sceneConfig.set("weatherIndex", targetWeatherIdx, true);
+          this._pendingWeatherApply = {
+            skin: targetSkin,
+            weatherIndex: targetWeatherIdx,
+          };
         }
         this._suppressWorldBroadcast = false;
 
@@ -1895,6 +1908,37 @@
       }
     }
 
+    _isWorldReady() {
+      const sc = this.sceneController;
+      if (!sc || !sc.initialised) return false;
+      if (sc.loadStages && sc.loadStages.length > 0) return false;
+      return true;
+    }
+
+    _tryApplyPendingWeather() {
+      if (!this._pendingWeatherApply || !this._isWorldReady() || !this.engine) {
+        return;
+      }
+      const { skin, weatherIndex } = this._pendingWeatherApply;
+      this._pendingWeatherApply = null;
+      this._suppressWorldBroadcast = true;
+      try {
+        if (skin) {
+          this.engine.sceneConfig.set("skin", skin, true);
+          if (this.engine.world && this.engine.world.setSceneSkin) {
+            this.engine.world.setSceneSkin(skin);
+          }
+        }
+        if (typeof weatherIndex === "number") {
+          this.engine.sceneConfig.set("weatherIndex", weatherIndex, true);
+          if (this.engine.world && this.engine.world.setSceneWeatherIndex) {
+            this.engine.world.setSceneWeatherIndex(weatherIndex);
+          }
+        }
+      } catch (_) {}
+      this._suppressWorldBroadcast = false;
+    }
+
     _queueLaneSpawn(nodeIndex, slot) {
       this._pendingSpawnSlot = {
         nodeIndex: typeof nodeIndex === "number" ? nodeIndex : 0,
@@ -1905,11 +1949,15 @@
 
     _tryApplyPendingLaneSpawn() {
       if (!this._pendingSpawnSlot) return;
-      if (
-        !this.engine ||
-        !this.sceneController ||
-        !this.sceneController.vehicleController
-      ) {
+      if (!this._isWorldReady() || !this.engine || !this.sceneController) {
+        return;
+      }
+      const vc = this.sceneController.vehicleController;
+      const lv = this.engine.localVehicle;
+      if (!vc || !vc.hasInit || !lv) return;
+      if (vc.update === vc.updatePass) return;
+      const needWheels = lv.bike ? 2 : 4;
+      if (!vc.wheels || !vc.wheels.children || vc.wheels.children.length < needWheels) {
         return;
       }
       const ws = this.engine.worldState;
@@ -1921,14 +1969,23 @@
       if (nodeIndex > 5 && Math.abs(curNode.i - nodeIndex) > 14) return;
 
       let targetNode = curNode;
-      while (targetNode.i < nodeIndex && targetNode.next) targetNode = targetNode.next;
-      while (targetNode.i > nodeIndex && targetNode.prev) targetNode = targetNode.prev;
+      while (targetNode.i < nodeIndex && targetNode.next && targetNode.next.next) {
+        targetNode = targetNode.next;
+      }
+      while (targetNode.i > nodeIndex && targetNode.prev) {
+        targetNode = targetNode.prev;
+      }
 
       // Slots 0 (host) & 1: front row; Slots 2 & 3: back row (1 node = 10m behind)
       if (slot >= 2 && targetNode.prev) {
         targetNode = targetNode.prev;
       }
-      const da = targetNode.next ? targetNode.next.da / 2 : 0;
+      if (!targetNode.next && targetNode.prev) {
+        targetNode = targetNode.prev;
+      }
+      if (!targetNode.p || !targetNode.next) return;
+
+      const da = targetNode.next.da / 2;
       const yaw = Math.PI / 2 - (targetNode.a - da);
       // Local +X is LEFT lane (+1.55m), -X is RIGHT lane (-1.55m)
       const isLeftLane = slot % 2 === 0;
@@ -1936,14 +1993,9 @@
       const px = targetNode.p.x + Math.cos(yaw) * latOffset;
       const pz = targetNode.p.z - Math.sin(yaw) * latOffset;
 
-      this.sceneController.vehicleController.resetToNode(targetNode);
-      this.sceneController.vehicleController.setPose(
-        px,
-        targetNode.p.y + 0.15,
-        pz,
-        yaw,
-        true
-      );
+      vc.resetToNode(targetNode);
+      vc.setPose(px, targetNode.p.y + 0.15, pz, yaw, true);
+      if (vc.pPos && lv.position) vc.pPos.copy(lv.position);
       this._pendingSpawnSlot = null;
       this._sendVehicleState(true);
     }
@@ -1990,9 +2042,16 @@
           this.engine.sceneConfig.initialNode = room.hostNode;
           this.engine.sceneConfig.accumulatedProgress = 0;
         } else {
+          const key = this.engine.sceneConfig.getConfigKey() + "_node";
+          window.localStorage.setItem(key, "0");
           this.engine.sceneConfig.initialNode = 0;
           this.engine.sceneConfig.accumulatedProgress = 0;
         }
+        this._pendingWeatherApply = {
+          skin: room.skin || "default",
+          weatherIndex:
+            typeof room.weatherIndex === "number" ? room.weatherIndex : 1,
+        };
         if (this.sceneController) {
           this.sceneController.regenerateAll();
         }
@@ -2029,10 +2088,11 @@
       }
       const ws = this.engine.worldState;
       let node = ws.head;
-      while (node && node.i < targetNodeIndex && node.next) {
+      while (node && node.i < targetNodeIndex && node.next && node.next.next) {
         node = node.next;
       }
-      if (node && Math.abs(node.i - targetNodeIndex) <= 10) {
+      if (!node.next && node.prev) node = node.prev;
+      if (node && node.next && Math.abs(node.i - targetNodeIndex) <= 10) {
         this.sceneController.vehicleController.resetToNode(node);
       } else {
         const key = this.engine.sceneConfig.getConfigKey() + "_node";
@@ -2102,6 +2162,7 @@
       const wasHost = this.state.isHost;
       this._stopLoops();
       this._pendingSpawnSlot = null;
+      this._pendingWeatherApply = null;
       if (this.wsClient && code) {
         this._publishEvent({ type: "leave", id: this.playerId });
         this.wsClient.close();
@@ -2303,6 +2364,7 @@
         !this.state.room ||
         !this.state.room.mixedTerrain ||
         !this.state.isHost ||
+        !this._isWorldReady() ||
         !this.engine ||
         !this.engine.worldState
       ) {
@@ -2549,10 +2611,13 @@
 
     update(dt, camera) {
       if (!this.state.inRoom) return;
-      this._tryApplyPendingLaneSpawn();
-      this._sendVehicleState(false);
-      this._checkMixedTerrainSection();
-      this.remoteVehicles.update(dt, camera);
+      try {
+        this._tryApplyPendingWeather();
+        this._tryApplyPendingLaneSpawn();
+        this._sendVehicleState(false);
+        this._checkMixedTerrainSection();
+        this.remoteVehicles.update(dt, camera);
+      } catch (_) {}
     }
   }
 

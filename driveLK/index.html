@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DriveLK — Endless Low-Poly Scenic Drive</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <canvas id="gl-canvas"></canvas>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="overlay-screen">
+      <div class="splash-card">
+        <div class="brand-badge">ENDLESS SCENIC DRIVER</div>
+        <h1 class="brand-title">drive<span>LK</span></h1>
+        <p class="brand-sub">
+          Procedural highways through rolling hills, coastal palms, and misty highlands.
+        </p>
+
+        <div class="splash-row">
+          <div class="splash-group">
+            <label>VEHICLE</label>
+            <div class="seg-group" id="splash-vehicle-picks">
+              <button type="button" class="seg-btn active" data-veh="car">Car</button>
+              <button type="button" class="seg-btn" data-veh="bus">Bus</button>
+            </div>
+          </div>
+
+          <div class="splash-group">
+            <label>BIOME &amp; TIME</label>
+            <div class="seg-group" id="splash-biome-picks">
+              <button type="button" class="seg-btn active" data-biome="highland-day">Highland</button>
+              <button type="button" class="seg-btn" data-biome="coastal-sunset">Sunset</button>
+              <button type="button" class="seg-btn" data-biome="monsoon-rain">Monsoon</button>
+              <button type="button" class="seg-btn" data-biome="starlight-night">Night</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="seed-bar">
+          <span>ROAD SEED</span>
+          <input id="seed-input" type="text" maxlength="20" spellcheck="false" />
+          <button type="button" id="seed-random-btn" class="mini-btn">Random</button>
+        </div>
+
+        <button type="button" id="btn-drive" class="primary-btn">
+          START DRIVING
+        </button>
+
+        <div class="controls-legend">
+          <span><b>W A S D</b> / Arrows: Drive</span>
+          <span><b>Shift</b>: Boost</span>
+          <span><b>Space</b>: Handbrake</span>
+          <span><b>C</b>: Camera</span>
+          <span><b>F</b>: Autodrive</span>
+          <span><b>R</b>: Reset</span>
+          <span><b>L</b>: Lights</span>
+          <span><b>Q / E</b>: Weather</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Driving HUD Bar -->
+    <div id="hud-root" class="hidden">
+      <div id="top-bar">
+        <div class="top-left">
+          <div class="pill-group" id="hud-veh-group">
+            <button type="button" class="pill-btn active" data-veh="car">Car</button>
+            <button type="button" class="pill-btn" data-veh="bus">Bus</button>
+          </div>
+
+          <div class="pill-group" id="hud-biome-group">
+            <button type="button" class="pill-btn active" data-biome="highland-day">Day</button>
+            <button type="button" class="pill-btn" data-biome="golden-sunrise">Sunrise</button>
+            <button type="button" class="pill-btn" data-biome="coastal-sunset">Sunset</button>
+            <button type="button" class="pill-btn" data-biome="monsoon-rain">Monsoon</button>
+            <button type="button" class="pill-btn" data-biome="starlight-night">Night</button>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <button type="button" id="btn-cam" class="pill-btn">Cam: Chase</button>
+          <button type="button" id="btn-autodrive" class="pill-btn">Auto: Off</button>
+          <button type="button" id="btn-lights" class="pill-btn">Lights</button>
+          <button type="button" id="btn-audio" class="pill-btn">Audio: On</button>
+          <button type="button" id="btn-reset" class="pill-btn">Reset (R)</button>
+          <button type="button" id="btn-menu" class="pill-btn">Menu</button>
+        </div>
+      </div>
+
+      <!-- Bottom Telemetry -->
+      <div id="bottom-hud">
+        <div class="telemetry-card">
+          <div class="tele-item">
+            <span class="tele-val" id="hud-speed">0</span>
+            <span class="tele-unit" id="hud-speed-unit">KM/H</span>
+          </div>
+          <div class="tele-divider"></div>
+          <div class="tele-item">
+            <span class="tele-val" id="hud-dist">0.0</span>
+            <span class="tele-unit" id="hud-dist-unit">KM</span>
+          </div>
+          <div class="tele-divider"></div>
+          <div class="tele-item tele-meta">
+            <span id="hud-biome-name">Highland Day</span>
+            <span class="tele-seed">Seed: <b id="hud-seed-label">-</b></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause banner -->
+      <div id="pause-banner" class="hidden">
+        <div>PAUSED</div>
+        <small>Click or press Esc to resume</small>
+      </div>
+    </div>
+
+    <!-- Load Three.js with automatic fallback -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+    <script>
+      if (!window.THREE) {
+        document.write('<script src="https://unpkg.com/three@0.147.0/build/three.min.js"><\/script>');
+      }
+    </script>
+    <script src="./js/math.js"></script>
+    <script src="./js/textures.js"></script>
+    <script src="./js/world.js"></script>
+    <script src="./js/vehicles.js"></script>
+    <script src="./js/audio.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>

@@ -12560,8 +12560,9 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
               jr.addListener("type", this.vehicleTypeChangedBound);
           }
           vehicleTypeChanged(e) {
-            (this.default = Math.min(Lr[w.Units], z.metrics.topSpeed)),
-              null !== this.value && this.set(this.default);
+            z.metrics &&
+              ((this.default = Math.min(Lr[w.Units], z.metrics.topSpeed)),
+              null !== this.value && this.set(this.default));
           }
           set(e) {
             if (this.value !== e) {
@@ -17229,7 +17230,7 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                   i + Math.cos(s) * z.wheels.length
                 ),
                 n = Do.getHeight(a);
-              (h = -Math.tan((n - t) / z.wheels.length)),
+              isFinite(n) && (h = -Math.tan((n - t) / z.wheels.length)),
                 (t += z.wheels.travel / 2);
             }
             z.position.set(e, t, i),
@@ -18328,7 +18329,8 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                 (z.hasBoost = this.hasBoost));
           }
           resetToNode(e) {
-            let t = e.a - e.next.da / 2;
+            if (!e) return;
+            let t = e.a - (e.next ? e.next.da / 2 : 0);
             this.setPose(e.p.x, e.p.y, e.p.z, Math.PI / 2 - t, !0),
               (this.inputs.accel = 0),
               (this.inputs.steer = 0),
@@ -18369,7 +18371,10 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
               (zl.turnSpeed = 0),
               (zl.pTurnSpeed = 0),
               (this.targetHeading = 0),
-              (this.update = this.updateStationed),
+              (this.update =
+                this.wheels && this.wheels.children && this.wheels.children.length
+                  ? this.updateStationed
+                  : this.updatePass),
               Yo.pause(),
               (this.tiltX = this.orientation.x),
               (this.sinTiltX = Math.sin(this.tiltX)),
@@ -18738,7 +18743,7 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                 }),
                 dr.loadProgress(),
                 p.lockKeys(),
-                this.vehicleController.suspend(),
+                this.vehicleController && this.vehicleController.suspend(),
                 f.removeListener(this.updateBound),
                 (this.midlineDidReset = !0),
                 (this.loadProgress = 0),
@@ -18902,9 +18907,7 @@ if (Ke.vehicleIndex - this.lastRepositionIndex > 100) {
                 } else this.loadInactivityTimer = 0;
                 (this.prevLoadProg = this.fineLoadProgress),
                   (this.loadLoopCount = 0),
-                  window.SRMultiplayer &&
-                window.SRMultiplayer.update(e, this.camController.camera),
-              this.render(),
+                  this.render(),
                   this.stats.update();
               } catch (Tc) {
                 return (
