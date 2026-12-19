@@ -50,19 +50,7 @@ git clone https://github.com/ninsara-dev/slowroads-multiplayer.git
 cd slowroads-multiplayer
 ```
 
-### 2. Configure Firebase (Optional)
-If you want to use your own Firebase Realtime Database for signaling and Online mode, update `FIREBASE_CONFIG` at the top of `multiplayer.js` with your project credentials:
-```javascript
-const FIREBASE_CONFIG = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-  projectId: "YOUR_PROJECT"
-};
-```
-*(Make sure your Realtime Database rules allow read/write access for your demo/testing environment.)*
-
-### 3. Run Locally
+### 2. Run Locally
 Serve the root directory using any static HTTP server (e.g., VS Code **Live Server**, Python, or Node):
 
 ```bash
